@@ -1,0 +1,143 @@
+/* Paper + ink look: hard edges, mono labels, one loud yellow.
+   Layout and colors inspired by pqc101.com. */
+
+html:root {
+  --paper: #f4efe6;
+  --card: #fffdf8;
+  --ink: #141414;
+  --ink-2: #3d3a35;
+  --ink-3: #6f6a61;
+  --yellow: #ffd84d;
+  --yellow-soft: #fff0b3;
+
+  --content-primary: var(--ink);
+  --content-secondary: var(--ink-3);
+  --background: var(--paper);
+  --code-background: var(--card);
+  --code-border: var(--ink);
+
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --dot: rgba(20, 20, 20, .13);
+
+  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --code-border-radius: 9px;
+  --p-line-height: 1.65;
+  --main-width: 760px;
+}
+
+html.dark:root {
+  --paper: #161513;
+  --card: #1f1e1b;
+  --ink: #f4efe6;
+  --ink-2: #d6d0c4;
+  --ink-3: #a29c90;
+  --yellow-soft: #4a3f12;
+  --shadow: 4px 4px 0 #000;
+  --shadow-sm: 2px 2px 0 #000;
+  --dot: rgba(244, 239, 230, .09);
+  --content-primary: var(--ink);
+  --content-secondary: var(--ink-3);
+  --background: var(--paper);
+  --code-background: var(--card);
+  --code-border: #5a564e;
+}
+
+html body {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--yellow); color: #141414; }
+::-moz-selection { background: var(--yellow); color: #141414; }
+
+/* Headings: heavy Archivo */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+.header-title {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+.header-title a { text-decoration: none; }
+
+/* Links: ink underline, yellow highlighter on hover */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--yellow);
+  transition: background .12s;
+}
+a:hover {
+  background: var(--yellow);
+  color: #141414;
+  text-decoration-color: transparent;
+}
+.header-title a:hover { background: none; color: inherit; }
+
+/* Mono labels: nav, dates, footer, tags */
+.header p, .line-date, footer, footer a, .line-summary {
+  font-family: var(--font-mono);
+}
+.header-menu { gap: .25rem; }
+.header-menu p { margin-right: 0; }
+.header-menu a {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  text-decoration: none;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+.header-menu a:hover { background: var(--yellow); }
+.header-menu p.bold a { background: var(--yellow); color: #141414; }
+
+.line-date { font-size: .78rem; color: var(--ink-3); }
+
+/* Code: hard border + offset shadow */
+pre {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  background-color: var(--card) !important;
+}
+p code, li code, table code {
+  border: 1px solid var(--code-border);
+  border-radius: 5px;
+  padding: 1px 5px;
+  background: var(--yellow-soft);
+}
+
+/* Blockquotes as callouts */
+blockquote {
+  margin: 1.5rem 0;
+  padding: .25rem 1.25rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+hr { height: 2px; background: var(--ink); }
+img { border: 2px solid var(--ink); border-radius: 9px; }
+table { border-collapse: collapse; }
+th, td { border: 2px solid var(--ink); }
+th { background: var(--yellow); color: #141414; font-family: var(--font-mono); }
+
+footer { color: var(--ink-3); }
