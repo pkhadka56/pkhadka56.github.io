@@ -46,13 +46,13 @@
   body:has(.hk) a:hover { background: var(--hk-green); color: #000; text-decoration: none; }
   body:has(.hk) .header-title a:hover { background: none; color: var(--hk-green); }
 
-  /* nav: drop the paper-theme pills */
+  /* nav: same pill shape as the main site, in terminal colors */
   body:has(.hk) .header-menu a {
-    display: inline; padding: 0; border: 0; border-radius: 0; background: none;
-    box-shadow: none; font-weight: 400; color: var(--hk-fg);
+    border: 2px solid var(--hk-green); background: var(--hk-bg);
+    box-shadow: 2px 2px 0 var(--hk-line); font-weight: 500; color: var(--hk-green);
   }
   body:has(.hk) .header-menu a:hover { background: var(--hk-green); color: #000; }
-  body:has(.hk) .header-menu p.bold a { background: none; color: var(--hk-green); }
+  body:has(.hk) .header-menu p.bold a { background: var(--hk-green); color: #000; }
 
   /* code: terminal window, no offset shadow */
   body:has(.hk) pre {
