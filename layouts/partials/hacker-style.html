@@ -1,14 +1,80 @@
+{{/* Terminal theme for hacker-tagged posts and tag pages. The .hk marker lets
+     body:has(.hk) rules out-rank the site-wide paper styles in assets/css/custom.css. */}}
+<span class="hk" hidden></span>
 <style>
   html body[class] {
-    --content-primary: #c4c4c4;
-    --content-secondary: #8f9aa1;
-    --background: #36454f;
-    --code-background: #2b3740;
-    --code-border: #4d5d68;
-    background: #36454f !important;
-    color: #c4c4c4 !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --hk-bg: #0b0f0c;
+    --hk-fg: #b8e8c4;
+    --hk-dim: #6f8f7a;
+    --hk-green: #39ff7a;
+    --hk-line: #1f3a2a;
+    --content-primary: var(--hk-fg);
+    --content-secondary: var(--hk-dim);
+    --background: var(--hk-bg);
+    --code-background: #060907;
+    --code-border: var(--hk-line);
+    background: var(--hk-bg) !important;
+    color: var(--hk-fg) !important;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    /* faint CRT scanlines */
+    background-image: repeating-linear-gradient(0deg, rgba(57,255,122,.035) 0, rgba(57,255,122,.035) 1px, transparent 1px, transparent 3px) !important;
+    background-size: auto !important;
   }
-  body[class] a { color: #c4c4c4; text-decoration: underline; }
-  body[class] a:hover { background: #c4c4c4; color: #36454f; text-decoration: none; }
+  body:has(.hk) ::selection { background: var(--hk-green); color: #000; }
+  body:has(.hk) ::-moz-selection { background: var(--hk-green); color: #000; }
+
+  /* typography: everything mono, no display font */
+  body:has(.hk) h1, body:has(.hk) h2, body:has(.hk) h3, body:has(.hk) h4,
+  body:has(.hk) h5, body:has(.hk) h6, body:has(.hk) .header-title {
+    font-family: inherit; font-weight: 700; letter-spacing: 0;
+    text-transform: none; color: var(--hk-green);
+  }
+  body:has(.hk) .header-title { font-size: 1.6em; }
+  body:has(.hk) .header-title a::before { content: "root@"; color: var(--hk-dim); font-weight: 400; }
+  body:has(.hk) .header-title a::after { content: ":~$"; color: var(--hk-dim); font-weight: 400; }
+  body:has(.hk) h2::before { content: "## "; color: var(--hk-dim); }
+  body:has(.hk) h3::before { content: "### "; color: var(--hk-dim); }
+
+  /* links: plain underline, inverse-video on hover */
+  body:has(.hk) a {
+    color: var(--hk-green); text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 3px;
+    text-decoration-color: var(--hk-dim);
+  }
+  body:has(.hk) a:hover { background: var(--hk-green); color: #000; text-decoration: none; }
+  body:has(.hk) .header-title a:hover { background: none; color: var(--hk-green); }
+
+  /* nav: drop the paper-theme pills */
+  body:has(.hk) .header-menu a {
+    display: inline; padding: 0; border: 0; border-radius: 0; background: none;
+    box-shadow: none; font-weight: 400; color: var(--hk-fg);
+  }
+  body:has(.hk) .header-menu a:hover { background: var(--hk-green); color: #000; }
+  body:has(.hk) .header-menu p.bold a { background: none; color: var(--hk-green); }
+
+  /* code: terminal window, no offset shadow */
+  body:has(.hk) pre {
+    background: #060907 !important; border: 1px solid var(--hk-line);
+    border-left: 3px solid var(--hk-green); border-radius: 0; box-shadow: none;
+  }
+  body:has(.hk) pre code { color: var(--hk-fg); }
+  body:has(.hk) p code, body:has(.hk) li code, body:has(.hk) table code {
+    background: rgba(57,255,122,.09); border: 0; border-radius: 2px;
+    padding: 1px 5px; color: var(--hk-green);
+  }
+
+  /* other paper-theme pieces, flattened */
+  body:has(.hk) blockquote {
+    background: none; border: 0; border-left: 3px solid var(--hk-dim);
+    border-radius: 0; box-shadow: none; color: var(--hk-dim);
+  }
+  body:has(.hk) blockquote::before { content: "> "; }
+  body:has(.hk) img { border: 1px solid var(--hk-line); border-radius: 0; }
+  body:has(.hk) hr { height: 1px; background: var(--hk-line); }
+  body:has(.hk) th, body:has(.hk) td { border: 1px solid var(--hk-line); }
+  body:has(.hk) th { background: rgba(57,255,122,.1); color: var(--hk-green); }
+  body:has(.hk) .line-date, body:has(.hk) .line-summary,
+  body:has(.hk) footer, body:has(.hk) footer a { color: var(--hk-dim); }
 </style>
